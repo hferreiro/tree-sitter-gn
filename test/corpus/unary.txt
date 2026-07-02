@@ -1,0 +1,48 @@
+================================================================================
+Unary negation
+================================================================================
+
+a = !b
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (unary_expression
+      (primary_expression
+        (identifier)))))
+
+================================================================================
+Nested unary negation
+================================================================================
+
+a = !!b
+c = !!!d
+e = !!defined(f)
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (unary_expression
+      (unary_expression
+        (primary_expression
+          (identifier)))))
+  (assignment_statement
+    (identifier)
+    (unary_expression
+      (unary_expression
+        (unary_expression
+          (primary_expression
+            (identifier))))))
+  (assignment_statement
+    (identifier)
+    (unary_expression
+      (unary_expression
+        (primary_expression
+          (call_expression
+            (identifier)
+            (primary_expression
+              (identifier))))))))

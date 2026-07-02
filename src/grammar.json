@@ -302,8 +302,17 @@
             "value": "!"
           },
           {
-            "type": "SYMBOL",
-            "name": "primary_expression"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "unary_expression"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "primary_expression"
+              }
+            ]
           }
         ]
       }
@@ -904,4 +913,3 @@
     "expression"
   ]
 }
-

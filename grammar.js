@@ -115,7 +115,7 @@ module.exports = grammar({
 
     unary_expression: $ => prec.left(1, seq(
       '!',
-      $.primary_expression,
+      choice($.unary_expression, $.primary_expression),
     )),
 
     binary_expression: $ => {

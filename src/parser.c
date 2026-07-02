@@ -777,6 +777,7 @@ static const TSStateId ts_primary_state_ids[STATE_COUNT] = {
 
 static bool ts_lex(TSLexer *lexer, TSStateId state) {
   START_LEXER();
+  eof = lexer->eof(lexer);
   switch (state) {
     case 0:
       if (eof) ADVANCE(9);
@@ -801,7 +802,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '|') ADVANCE(6);
       if (lookahead == '}') ADVANCE(14);
       if (('\t' <= lookahead && lookahead <= '\r') ||
-          lookahead == ' ') SKIP(0);
+          lookahead == ' ') SKIP(0)
       if (('0' <= lookahead && lookahead <= '9')) ADVANCE(38);
       if (('A' <= lookahead && lookahead <= 'Z') ||
           lookahead == '_' ||
@@ -827,7 +828,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
       if (lookahead == '|') ADVANCE(6);
       if (lookahead == '}') ADVANCE(14);
       if (('\t' <= lookahead && lookahead <= '\r') ||
-          lookahead == ' ') SKIP(1);
+          lookahead == ' ') SKIP(1)
       if (('A' <= lookahead && lookahead <= 'Z') ||
           lookahead == '_' ||
           ('a' <= lookahead && lookahead <= 'z')) ADVANCE(40);
@@ -981,6 +982,7 @@ static bool ts_lex(TSLexer *lexer, TSStateId state) {
 
 static bool ts_lex_keywords(TSLexer *lexer, TSStateId state) {
   START_LEXER();
+  eof = lexer->eof(lexer);
   switch (state) {
     case 0:
       if (lookahead == 'e') ADVANCE(1);
@@ -988,7 +990,7 @@ static bool ts_lex_keywords(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'i') ADVANCE(3);
       if (lookahead == 't') ADVANCE(4);
       if (('\t' <= lookahead && lookahead <= '\r') ||
-          lookahead == ' ') SKIP(0);
+          lookahead == ' ') SKIP(0)
       END_STATE();
     case 1:
       if (lookahead == 'l') ADVANCE(5);
@@ -4617,26 +4619,26 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LPAREN,
     ACTIONS(41), 1,
       anon_sym_LBRACE,
+    ACTIONS(45), 1,
+      anon_sym_BANG,
     ACTIONS(47), 1,
       anon_sym_LBRACK,
     ACTIONS(49), 1,
       anon_sym_DQUOTE,
     ACTIONS(51), 1,
       sym_integer,
-    ACTIONS(271), 1,
-      anon_sym_BANG,
     ACTIONS(319), 1,
       sym_identifier,
-    STATE(38), 1,
-      sym_primary_expression,
+    STATE(160), 1,
+      sym_binary_expression,
     STATE(188), 1,
       sym_expression,
     ACTIONS(53), 2,
       anon_sym_true,
       anon_sym_false,
-    STATE(160), 2,
+    STATE(38), 2,
+      sym_primary_expression,
       sym_unary_expression,
-      sym_binary_expression,
     STATE(43), 8,
       sym_block,
       sym_call_expression,
@@ -4758,26 +4760,26 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_LPAREN,
     ACTIONS(17), 1,
       anon_sym_LBRACE,
+    ACTIONS(19), 1,
+      anon_sym_BANG,
     ACTIONS(21), 1,
       anon_sym_LBRACK,
     ACTIONS(23), 1,
       anon_sym_DQUOTE,
     ACTIONS(25), 1,
       sym_integer,
-    ACTIONS(271), 1,
-      anon_sym_BANG,
     ACTIONS(317), 1,
       sym_identifier,
-    STATE(36), 1,
-      sym_primary_expression,
+    STATE(160), 1,
+      sym_binary_expression,
     STATE(187), 1,
       sym_expression,
     ACTIONS(27), 2,
       anon_sym_true,
       anon_sym_false,
-    STATE(160), 2,
+    STATE(36), 2,
+      sym_primary_expression,
       sym_unary_expression,
-      sym_binary_expression,
     STATE(53), 8,
       sym_block,
       sym_call_expression,
@@ -5084,16 +5086,16 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_DQUOTE,
     ACTIONS(279), 1,
       sym_integer,
-    STATE(158), 1,
-      sym_primary_expression,
+    STATE(160), 1,
+      sym_binary_expression,
     STATE(189), 1,
       sym_expression,
     ACTIONS(281), 2,
       anon_sym_true,
       anon_sym_false,
-    STATE(160), 2,
+    STATE(158), 2,
+      sym_primary_expression,
       sym_unary_expression,
-      sym_binary_expression,
     STATE(163), 8,
       sym_block,
       sym_call_expression,
