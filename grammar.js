@@ -190,7 +190,7 @@ module.exports = grammar({
 
     integer: _ => /-?\d+/,
 
-    hex: _ => /0x[0-9a-fA-F]+/,
+    hex: _ => /0x[0-9a-fA-F][0-9a-fA-F]/,
 
     boolean: _ => choice('true', 'false'),
 

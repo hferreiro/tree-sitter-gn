@@ -35,6 +35,23 @@ bool tree_sitter_gn_external_scanner_scan(void *payload, TSLexer *lexer, const b
                         lexer->result_symbol = STRING_CONTENT;
                         return did_advance;
                     }
+                    if (lexer->lookahead == '0') {
+                        // A hex escape is exactly "$0x" plus two hex digits;
+                        // anything else after "$0" is literal content.
+                        advance(lexer);
+                        if (lexer->lookahead == 'x') {
+                            advance(lexer);
+                            if (isxdigit(lexer->lookahead)) {
+                                advance(lexer);
+                                if (isxdigit(lexer->lookahead)) {
+                                    lexer->result_symbol = STRING_CONTENT;
+                                    return did_advance;
+                                }
+                            }
+                        }
+                        did_advance = true;
+                        break;
+                    }
                     did_advance = true;
                     advance(lexer);
                     break;

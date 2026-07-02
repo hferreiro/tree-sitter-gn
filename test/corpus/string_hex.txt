@@ -1,0 +1,66 @@
+================================================================================
+Hex escape in string
+================================================================================
+
+a = "$0xFF"
+b = "sep$0x2fpath"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content
+          (expansion
+            (hex))))))
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content
+          (expansion
+            (hex)))))))
+
+================================================================================
+Invalid hex escape stays literal content
+================================================================================
+
+a = "$0xF"
+b = "$0"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content))))
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content)))))
+
+================================================================================
+Mixed expansions
+================================================================================
+
+a = "$0x2f$foo${bar}"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content
+          (expansion
+            (hex))
+          (expansion
+            (identifier))
+          (expansion
+            (identifier)))))))
