@@ -15,13 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     if: ${{ github.event.workflow_run.conclusion == 'success' && github.ref == 'refs/heads/master' }}
     steps:
-      - uses: google-github-actions/release-please-action@v3
+      - uses: googleapis/release-please-action@v4
         id: release
         with:
           release-type: node
-          package-name: tree-sitter-gn
 
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
@@ -46,9 +45,9 @@ jobs:
 
       - name: Setup Node
         if: ${{ steps.release.outputs.release_created }}
-        uses: actions/setup-node@v3
+        uses: actions/setup-node@v4
         with:
-          node-version: 18
+          node-version: 22
           registry-url: "https://registry.npmjs.org"
       - name: Publish to NPM
         if: ${{ steps.release.outputs.release_created }}
@@ -58,11 +57,7 @@ jobs:
 
       - name: Setup Rust
         if: ${{ steps.release.outputs.release_created }}
-        uses: actions-rs/toolchain@v1
-        with:
-          profile: minimal
-          toolchain: stable
-          override: true
+        uses: dtolnay/rust-toolchain@stable
       - name: Publish to Crates.io
         if: ${{ steps.release.outputs.release_created }}
         uses: katyo/publish-crates@v2

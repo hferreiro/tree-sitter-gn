@@ -21,7 +21,7 @@ const PREC = {
   UNARY: 7,
 };
 
-module.exports = grammar({
+export default grammar({
   name: 'gn',
 
   externals: $ => [

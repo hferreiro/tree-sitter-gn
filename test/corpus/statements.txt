@@ -1,0 +1,133 @@
+================================================================================
+Assignments
+================================================================================
+
+a = 1
+b += "two"
+c -= [ 3 ]
+d.e = true
+f[0] = g
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (integer)))
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (string
+        (string_content))))
+  (assignment_statement
+    (identifier)
+    (primary_expression
+      (list
+        (primary_expression
+          (integer)))))
+  (assignment_statement
+    (scope_access
+      (primary_expression
+        (identifier))
+      (identifier))
+    (primary_expression
+      (boolean)))
+  (assignment_statement
+    (array_access
+      (primary_expression
+        (identifier))
+      (primary_expression
+        (integer)))
+    (primary_expression
+      (identifier))))
+
+================================================================================
+Calls and targets
+================================================================================
+
+import("//build/rules.gni")
+group("all") {
+  deps = [ ":lib" ]
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_statement
+    (primary_expression
+      (string
+        (string_content))))
+  (primary_expression
+    (call_expression
+      (identifier)
+      (primary_expression
+        (string
+          (string_content)))))
+  (primary_expression
+    (block
+      (assignment_statement
+        (identifier)
+        (primary_expression
+          (list
+            (primary_expression
+              (string
+                (string_content)))))))))
+
+================================================================================
+Conditions and loops
+================================================================================
+
+if (is_linux) {
+  sources = [ "linux.cc" ]
+} else if (is_win) {
+  sources = [ "win.cc" ]
+} else {
+  sources = []
+}
+foreach(s, sources) {
+  print(s)
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (primary_expression
+      (identifier))
+    (block
+      (assignment_statement
+        (identifier)
+        (primary_expression
+          (list
+            (primary_expression
+              (string
+                (string_content)))))))
+    (else_statement
+      (if_statement
+        (primary_expression
+          (identifier))
+        (block
+          (assignment_statement
+            (identifier)
+            (primary_expression
+              (list
+                (primary_expression
+                  (string
+                    (string_content)))))))
+        (else_statement
+          (block
+            (assignment_statement
+              (identifier)
+              (primary_expression
+                (list))))))))
+  (foreach_statement
+    (identifier)
+    (primary_expression
+      (identifier))
+    (block
+      (primary_expression
+        (call_expression
+          (identifier)
+          (primary_expression
+            (identifier)))))))
