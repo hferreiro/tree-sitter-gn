@@ -42,6 +42,13 @@ bool tree_sitter_gn_external_scanner_scan(void *payload, TSLexer *lexer, const b
                     lexer->mark_end(lexer);
                     lexer->result_symbol = STRING_CONTENT;
                     return did_advance;
+                case '\n':
+                    // GN forbids newlines in string constants; stopping here
+                    // keeps an unterminated string from swallowing the rest
+                    // of the file.
+                    lexer->mark_end(lexer);
+                    lexer->result_symbol = STRING_CONTENT;
+                    return did_advance;
                 default:
                     did_advance = true;
                     advance(lexer);
